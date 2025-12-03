@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新约圣经交互研读系统</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 { color: #1e293b; margin-bottom: 10px; }
+        p { color: #64748b; margin-bottom: 40px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-color: #cbd5e1;
+        }
+
+        .icon { font-size: 32px; margin-bottom: 15px; }
+        .title { font-size: 18px; font-weight: bold; color: #334155; margin-bottom: 5px; }
+        .desc { font-size: 14px; color: #64748b; line-height: 1.5; }
+        
+        .tag {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* 颜色分类 */
+        .c-blue .tag { background: #e0f2fe; color: #0284c7; }
+        .c-purple .tag { background: #f3e8ff; color: #9333ea; }
+        .c-green .tag { background: #dcfce7; color: #16a34a; }
+        .c-red .tag { background: #fee2e2; color: #dc2626; }
+        .c-amber .tag { background: #fef3c7; color: #d97706; }
+        .c-teal .tag { background: #ccfbf1; color: #0f766e; }
+
+    </style>
+</head>
+<body>
+
+    <h1>📖 新约圣经交互研读系统</h1>
+    <p>Interactive New Testament Study Dashboard</p>
+
+    <div class="grid">
+        <a href="new_testament.html" class="card c-blue">
+            <div>
+                <div class="icon">🌍</div>
+                <div class="title">新约历史全景</div>
+                <div class="desc">地中海地图视角，涵盖福音书、使徒行传及教会扩展史。</div>
+            </div>
+            <div class="tag">宏观视角</div>
+        </a>
+
+        <a href="john_letters.html" class="card c-amber">
+            <div>
+                <div class="icon">🌀</div>
+                <div class="title">约翰书信：分辨与爱</div>
+                <div class="desc">真理、顺服与爱心的螺旋测试，以及接待原则。</div>
+            </div>
+            <div class="tag">约翰一二三书</div>
+        </a>
+
+        <a href="pastoral_life.html" class="card c-teal">
+            <div>
+                <div class="icon">🌱</div>
+                <div class="title">生命成熟与人际智慧</div>
+                <div class="desc">教牧书信中的生活指引：敬虔、传承、品格与关系修复。</div>
+            </div>
+            <div class="tag">提摩太 / 提多</div>
+        </a>
+
+        <a href="prison_epistles.html" class="card c-purple">
+            <div>
+                <div class="icon">🛡️</div>
+                <div class="title">逆境中的喜乐与荣耀</div>
+                <div class="desc">全副军装、基督论高峰，以及超越环境的喜乐。</div>
+            </div>
+            <div class="tag">以弗所 / 腓立比</div>
+        </a>
+
+        <a href="doctrine_foundations.html" class="card c-red">
+            <div>
+                <div class="icon">⚖️</div>
+                <div class="title">教义奠基：救恩法庭</div>
+                <div class="desc">通过法庭逻辑演示因信称义、自由与十字架的道理。</div>
+            </div>
+            <div class="tag">罗马 / 加拉太</div>
+        </a>
+
+        <a href="wisdom_exiles.html" class="card c-green">
+            <div>
+                <div class="icon">⚓️</div>
+                <div class="title">客旅的智慧与试炼</div>
+                <div class="desc">真假信心对比、受苦的意义以及在风暴中持守真道。</div>
+            </div>
+            <div class="tag">雅各 / 彼得 / 希伯来</div>
+        </a>
+    </div>
+
+</body>
+</html>

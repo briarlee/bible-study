@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教义奠基：救恩的法庭与逻辑</title>
+    <style>
+        :root {
+            --judge: #7f1d1d;   /* 深红：象征审判与宝血 (Red 900) */
+            --law: #1e293b;     /* 铁律黑：象征律法的严谨 (Slate 800) */
+            --grace: #d97706;   /* 恩典金：象征荣耀与价值 (Amber 600) */
+            --paper: #fdfbf7;   /* 羊皮纸色背景 */
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: "Georgia", "Times New Roman", serif; /* 使用衬线体，增加庄重感/法律感 */
+            background-color: #f3f4f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .main-container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            height: 90vh;
+            background: var(--card-bg);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2); /* 更重的阴影 */
+            border-radius: 8px; /* 较小的圆角，更严肃 */
+            overflow: hidden;
+            border: 1px solid #d1d5db;
+        }
+
+        /* 左侧：法庭逻辑图 (45%) */
+        .court-section {
+            flex: 4.5;
+            background-color: var(--paper);
+            position: relative;
+            border-right: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* 顶部 Tab 导航 */
+        .tabs-header {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            background: #e5e7eb;
+            padding: 4px;
+            border-radius: 6px;
+            gap: 2px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn {
+            padding: 8px 16px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            color: #6b7280;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--judge);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        svg { width: 100%; height: 100%; max-height: 500px; }
+
+        /* 右侧：案卷内容 (55%) */
+        .docket-section {
+            flex: 5.5;
+            padding: 50px;
+            overflow-y: auto;
+            background-color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; /* 内容区切回无衬线体易读 */
+        }
+
+        /* 标题设计：像法律文书 */
+        .case-header {
+            border-bottom: 2px solid var(--judge);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        .case-number { font-size: 12px; color: #9ca3af; letter-spacing: 1px; margin-bottom: 5px; text-transform: uppercase; }
+        h1 { margin: 0; font-size: 32px; color: var(--law); font-family: "Georgia", serif; }
+        .subtitle { font-size: 16px; color: var(--judge); margin-top: 5px; font-style: italic; }
+
+        /* 核心逻辑框 */
+        .logic-box {
+            background: #fdf2f2; /* 淡淡的红色背景 */
+            border-left: 4px solid var(--judge);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .logic-title { font-weight: bold; color: var(--judge); margin-bottom: 10px; font-size: 14px; text-transform: uppercase; }
+        .logic-content { font-size: 16px; line-height: 1.6; color: #374151; }
+
+        /* 两列布局 */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        
+        .argument-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+        }
+        .arg-head { font-weight: bold; font-size: 14px; margin-bottom: 8px; color: #4b5563; display: flex; align-items: center; gap:5px; }
+        .arg-body { font-size: 13px; color: #64748b; line-height: 1.5; }
+
+        /* 底部金句 */
+        .verdict-box {
+            margin-top: auto;
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            padding: 20px;
+            border-radius: 6px;
+            position: relative;
+        }
+        .seal-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.2;
+            font-size: 40px;
+            color: var(--judge);
+        }
+
+        /* SVG 动画元素 */
+        .scale-plate { transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1); }
+        .gavel-arm { transform-origin: 300px 250px; transition: transform 0.2s ease-in; }
+        .gavel-arm.strike { animation: strike 0.4s ease-out; }
+        
+        @keyframes strike {
+            0% { transform: rotate(0deg); }
+            50% { transform: rotate(-45deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .flow-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw 2s forwards;
+        }
+        @keyframes draw { to { stroke-dashoffset: 0; } }
+
+        .hidden { display: none; }
+        .visible { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (max-width: 800px) {
+            .main-container { flex-direction: column; height: auto; }
+            .court-section { height: 350px; flex: none; }
+            .docket-section { flex: none; padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="court-section">
+        <div class="tabs-header">
+            <button class="tab-btn active" onclick="setBook(0)">罗马书</button>
+            <button class="tab-btn" onclick="setBook(1)">加拉太书</button>
+            <button class="tab-btn" onclick="setBook(2)">哥林多前书</button>
+            <button class="tab-btn" onclick="setBook(3)">哥林多后书</button>
+        </div>
+
+        <svg viewBox="0 0 600 400">
+            <defs>
+                <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" fill="#666"><path d="M0,0 L0,6 L9,3 z" /></marker>
+            </defs>
+
+            <g id="scene-romans" class="visible">
+                <line x1="300" y1="50" x2="300" y2="300" stroke="#333" stroke-width="4" />
+                <line x1="150" y1="100" x2="450" y2="100" stroke="#333" stroke-width="4" />
+                
+                <g class="scale-plate" transform="translate(0, 50)"> 
+                    <line x1="150" y1="100" x2="150" y2="200" stroke="#999" stroke-width="2" />
+                    <rect x="110" y="200" width="80" height="10" fill="#333" />
+                    <text x="150" y="230" text-anchor="middle" font-size="14" font-weight="bold" fill="#7f1d1d">世人的罪</text>
+                    <rect x="130" y="180" width="40" height="20" fill="#7f1d1d" opacity="0.8" /> </g>
+
+                <g class="scale-plate" transform="translate(0, -20)" id="right-plate">
+                    <line x1="450" y1="100" x2="450" y2="200" stroke="#999" stroke-width="2" />
+                    <rect x="410" y="200" width="80" height="10" fill="#333" />
+                    <text x="450" y="230" text-anchor="middle" font-size="14" font-weight="bold" fill="#d97706">神的义</text>
+                    <path d="M440,150 L460,150 M450,140 L450,190" stroke="#d97706" stroke-width="6" />
+                </g>
+                
+                <path d="M180,220 Q300,280 420,220" fill="none" stroke="#7f1d1d" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrow)" />
+                <text x="300" y="280" text-anchor="middle" font-size="12" fill="#666">归算 (Imputation)</text>
+            </g>
+
+            <g id="scene-galatians" class="hidden">
+                <path d="M200,200 Q250,150 240,200 T200,200" fill="none" stroke="#333" stroke-width="8" />
+                <path d="M400,200 Q350,150 360,200 T400,200" fill="none" stroke="#333" stroke-width="8" />
+                
+                <path d="M250,200 L350,200" stroke="#d97706" stroke-width="4" stroke-dasharray="10,5" />
+                <text x="300" y="180" text-anchor="middle" font-size="20" font-weight="bold" fill="#d97706">FREEDOM</text>
+                
+                <text x="150" y="300" text-anchor="middle" font-size="14" fill="#666">律法的奴仆</text>
+                <text x="450" y="300" text-anchor="middle" font-size="14" fill="#0f766e">神的儿子</text>
+                <line x1="300" y1="220" x2="300" y2="350" stroke="#ccc" stroke-width="2" />
+            </g>
+
+            <g id="scene-corinthians" class="hidden">
+                <circle cx="150" cy="150" r="40" fill="#f3f4f6" stroke="#ccc" />
+                <text x="150" y="155" text-anchor="middle" font-size="12" fill="#999">结党</text>
+                <circle cx="450" cy="250" r="40" fill="#f3f4f6" stroke="#ccc" />
+                <text x="450" y="255" text-anchor="middle" font-size="12" fill="#999">淫乱</text>
+                
+                <path d="M300,50 L300,350 M200,150 L400,150" stroke="#7f1d1d" stroke-width="10" opacity="0.2" />
+                <text x="300" y="200" text-anchor="middle" font-size="24" font-weight="bold" fill="#333">基督是被钉的</text>
+                <text x="300" y="230" text-anchor="middle" font-size="14" fill="#666">神的能力，神的智慧</text>
+            </g>
+        </svg>
+    </div>
+
+    <div class="docket-section" id="docket-panel">
+        </div>
+</div>
+
+<script>
+    const data = [
+        {
+            caseNo: "CASE: ROMANS",
+            title: "罗马书",
+            subtitle: "The Constitution of Faith / 信仰的宪章",
+            logicTitle: "🏛️ 法庭辩论逻辑：",
+            logicContent: "所有人都犯了罪（起诉），本该判处死刑。但基督作为‘挽回祭’介入，替我们承担了刑罚。因此，法官（神）不仅赦免了我们，还将基督的义‘归算’在我们的账上。这就是<b>因信称义</b>。",
+            args: [
+                { head: "⚖️ 罪 (Sin)", body: "世人都犯了罪，亏缺了神的荣耀。没有义人，连一个也没有。" },
+                { head: "✝️ 恩 (Grace)", body: "如今却蒙神的恩典，因基督耶稣的救赎，就白白地称义。" }
+            ],
+            verdict: "<b>结论：</b> 所以，我们在神面前的地位，完全取决于基督做了什么，而不是我们做了什么。",
+            scene: "scene-romans"
+        },
+        {
+            caseNo: "CASE: GALATIANS",
+            title: "加拉太书",
+            subtitle: "The Charter of Freedom / 自由大宪章",
+            logicTitle: "⛓️ 自由 vs 奴役：",
+            logicContent: "这是一场激烈的辩护。如果你已经出狱了（因信称义），为什么还要自己走回牢房（靠守律法得救）？保罗愤怒地指出：<b>只靠信心，不靠行为</b>。加上任何一点‘人的功德’，都是对福音的破坏。",
+            args: [
+                { head: "🚫 律法 (Law)", body: "像‘启蒙师傅’，在基督来之前看管我们。既然长大了，就不再受管辖。" },
+                { head: "🕊️ 圣灵 (Spirit)", body: "既然靠圣灵得生，就当靠圣灵行事。结出仁爱、喜乐...的果子。" }
+            ],
+            verdict: "<b>结论：</b> 基督释放了我们，叫我们得以自由。所以要站立得稳，不要再被奴仆的轭挟制。",
+            scene: "scene-galatians"
+        },
+        {
+            caseNo: "CASE: 1 CORINTHIANS",
+            title: "哥林多前书",
+            subtitle: "The Cross in Chaos / 混乱中的十字架",
+            logicTitle: "🧩 十字架的应用学：",
+            logicContent: "哥林多教会充满天才，也充满问题（结党、淫乱、打官司）。保罗没有给一套‘行为管理守则’，而是把所有问题都带回到<b>十字架</b>面前：如果你真懂十字架的舍己，你怎么会去争竞？怎么会去放纵私欲？",
+            args: [
+                { head: "🧠 智慧 (Wisdom)", body: "世人凭自己的智慧，既不认识神...神就乐意用人所当作愚拙的道理拯救信的人。" },
+                { head: "❤️ 爱 (Love)", body: "爱是恒久忍耐，又有恩慈...（第13章是解决教会纷争的终极解药）。" }
+            ],
+            verdict: "<b>结论：</b> 知识是叫人自高自大，惟有爱心能造就人。身体是圣灵的殿。",
+            scene: "scene-corinthians"
+        },
+        {
+            caseNo: "CASE: 2 CORINTHIANS",
+            title: "哥林多后书",
+            subtitle: "Power in Weakness / 瓦器里的宝贝",
+            logicTitle: "🏺 侍奉的悖论：",
+            logicContent: "有人攻击保罗不够‘强’、不够‘体面’。保罗的反辩惊世骇俗：<b>我的能力是在人的软弱上显得完全。</b>真正的使徒凭据不是高言大智，而是像死里复活的基督一样，在苦难中流露生命。",
+            args: [
+                { head: "💎 宝贝 (Treasure)", body: "我们有这宝贝放在瓦器里，要显明这莫大的能力是出于神，不是出于我们。" },
+                { head: "🤕 软弱 (Weakness)", body: "我更喜欢夸自己的软弱，好叫基督的能力覆庇我。" }
+            ],
+            verdict: "<b>结论：</b> 若有人在基督里，他就是新造的人，旧事已过，都变成新的了。",
+            scene: "scene-corinthians" // 复用场景，文字调整
+        }
+    ];
+
+    function render(index) {
+        const item = data[index];
+        const panel = document.getElementById('docket-panel');
+        
+        const argsHtml = item.args.map(a => `
+            <div class="argument-card">
+                <div class="arg-head">${a.head}</div>
+                <div class="arg-body">${a.body}</div>
+            </div>
+        `).join('');
+
+        panel.innerHTML = `
+            <div style="animation: fadeIn 0.5s;">
+                <div class="case-header">
+                    <div class="case-number">${item.caseNo}</div>
+                    <h1>${item.title}</h1>
+                    <div class="subtitle">${item.subtitle}</div>
+                </div>
+
+                <div class="logic-box">
+                    <div class="logic-title">${item.logicTitle}</div>
+                    <div class="logic-content">${item.logicContent}</div>
+                </div>
+
+                <div class="grid-2">
+                    ${argsHtml}
+                </div>
+
+                <div class="verdict-box">
+                    <div class="seal-icon">⚖️</div>
+                    <div style="font-family: 'Georgia', serif; color:#333; font-style:italic;">${item.verdict}</div>
+                </div>
+            </div>
+        `;
+
+        // 导航状态
+        document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+            if(idx === index) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+
+        // 场景切换
+        document.getElementById('scene-romans').setAttribute('class', 'hidden');
+        document.getElementById('scene-galatians').setAttribute('class', 'hidden');
+        document.getElementById('scene-corinthians').setAttribute('class', 'hidden');
+
+        const activeScene = document.getElementById(item.scene);
+        activeScene.setAttribute('class', 'visible');
+
+        // 场景动画重置
+        if(index === 0) {
+            // 罗马书：天平动画
+            const plate = document.getElementById('right-plate');
+            plate.setAttribute('transform', 'translate(0, -50)'); // 先轻
+            setTimeout(() => plate.setAttribute('transform', 'translate(0, 50)'), 100); // 加上基督后变重(沉下去)
+        }
+    }
+
+    function setBook(index) {
+        render(index);
+    }
+
+    render(0);
+
+</script>
+</body>
+</html>

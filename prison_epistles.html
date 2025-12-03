@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>监狱书信：黑暗中的荣光</title>
+    <style>
+        :root {
+            --prison: #1f2937; /* 监狱黑灰：象征环境的限制 */
+            --glory: #f59e0b;   /* 荣耀金：象征基督的至高 */
+            --joy: #ec4899;     /* 喜乐粉：象征腓立比的喜乐 */
+            --heaven: #3b82f6;  /* 属天蓝：象征以弗所的高处 */
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .main-container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            height: 90vh;
+            background: var(--card-bg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* 左侧：地图区域 (45%) */
+        .map-section {
+            flex: 4.5;
+            background-color: #1e293b; /* 深色背景，突出“光”从黑暗发出 */
+            position: relative;
+            border-right: 1px solid #334155;
+            overflow: hidden;
+        }
+
+        svg { width: 100%; height: 100%; }
+
+        /* 导航条 */
+        .nav-bar {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 8px;
+            border-radius: 30px;
+            display: flex;
+            gap: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-btn {
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #94a3b8;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover { color: white; }
+        
+        .nav-btn.active {
+            background-color: var(--glory);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+        }
+
+        /* 右侧：内容面板 (55%) */
+        .content-section {
+            flex: 5.5;
+            padding: 40px;
+            overflow-y: auto;
+            background-color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1 { margin: 0 0 5px 0; font-size: 28px; color: var(--prison); display: flex; align-items: center; gap:10px; }
+        .subtitle { font-size: 14px; color: #64748b; margin-bottom: 20px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+
+        .intro-quote {
+            font-style: italic;
+            color: #64748b;
+            border-left: 3px solid var(--glory);
+            padding-left: 15px;
+            margin-bottom: 25px;
+            background: #fffbeb;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* 军装样式 (以弗所书) */
+        .armor-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .armor-item {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 10px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .armor-icon { font-size: 20px; }
+        .armor-text { font-size: 13px; font-weight: 600; color: #1e40af; }
+        .armor-sub { font-size: 12px; color: #60a5fa; margin-left: auto; }
+
+        /* 基督论样式 (歌罗西书) */
+        .christ-card {
+            background: #1f2937;
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .christ-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(245,158,11,0.2) 0%, rgba(0,0,0,0) 70%);
+            animation: rotate 10s linear infinite;
+        }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        
+        .christ-list li { margin-bottom: 8px; border-bottom: 1px solid #374151; padding-bottom: 5px; }
+        .christ-list li:last-child { border: none; }
+
+        /* 建议卡片 */
+        .life-app {
+            margin-top: auto;
+            background: #fdf2f8; /* 浅粉色背景，对应喜乐 */
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #fbcfe8;
+        }
+
+        /* SVG Styles */
+        .land { fill: #334155; stroke: #475569; stroke-width: 1; }
+        .city-dot { fill: #94a3b8; transition: all 0.3s; r: 4; }
+        .city-dot.source { fill: var(--glory); r: 8; filter: drop-shadow(0 0 5px var(--glory)); }
+        .city-dot.target { fill: #fff; r: 6; }
+        
+        .city-label { font-size: 11px; fill: #cbd5e1; font-weight: bold; pointer-events: none; }
+        
+        /* 射线动画 */
+        .beam-line {
+            fill: none;
+            stroke: url(#grad1);
+            stroke-width: 3;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .beam-line.active { opacity: 1; animation: beam 2s ease-out forwards; }
+
+        @keyframes beam { to { stroke-dashoffset: 0; } }
+
+        @media (max-width: 800px) {
+            .main-container { flex-direction: column; height: auto; }
+            .map-section { height: 350px; flex: none; }
+            .content-section { flex: none; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="map-section">
+        <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet">
+            <defs>
+                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:var(--glory);stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0.1" />
+                </linearGradient>
+            </defs>
+
+            <path class="land" d="M50,100 L100,100 L120,200 L80,250 L50,200 Z" /> <text x="55" y="180" class="city-label">罗马(监狱)</text>
+
+            <path class="land" d="M180,50 L250,50 L270,150 L220,190 L180,150 Z" /> <text x="210" y="100" class="city-label">马其顿</text>
+
+            <path class="land" d="M300,100 L500,100 L520,220 L450,270 L300,240 Z" /> <text x="400" y="180" class="city-label">亚细亚</text>
+
+            <circle id="rome" cx="80" cy="200" class="city-dot source" />
+            <circle id="philippi" cx="240" cy="90" class="city-dot target" />
+            <text x="250" y="90" class="city-label">腓立比</text>
+
+            <circle id="ephesus" cx="330" cy="200" class="city-dot target" />
+            <text x="340" y="200" class="city-label">以弗所</text>
+
+            <circle id="colossae" cx="420" cy="220" class="city-dot target" />
+            <text x="430" y="220" class="city-label">歌罗西</text>
+
+            <path id="beam-eph" d="M80,200 Q200,100 330,200" class="beam-line" />
+            <path id="beam-phi" d="M80,200 Q150,50 240,90" class="beam-line" />
+            <path id="beam-col" d="M80,200 Q250,300 420,220" class="beam-line" />
+
+        </svg>
+
+        <div class="nav-bar">
+            <button class="nav-btn active" onclick="setBook(0)">以弗所书</button>
+            <button class="nav-btn" onclick="setBook(1)">腓立比书</button>
+            <button class="nav-btn" onclick="setBook(2)">歌罗西书</button>
+        </div>
+    </div>
+
+    <div class="content-section" id="content-panel">
+        </div>
+</div>
+
+<script>
+    const data = [
+        {
+            title: "以弗所书：荣耀的教会",
+            subtitle: "EPHESIANS: THE CHURCH IN HEAVENLY PLACES",
+            color: "#3b82f6", // 蓝
+            summary: "保罗身在监狱，但他的视野却在‘天上’。这卷书没有处理具体的纠纷，而是揭示了宇宙性的奥秘：教会是基督的身体，是神在万世以前所预定的。我们要先知道自己‘是’谁（身份），才能活出‘做’什么（行为）。",
+            beam: "beam-eph",
+            widget: `
+                <div style="font-size:14px; font-weight:bold; color:#1e40af; margin-bottom:10px;">🛡️ 全副军装 (Spiritual Armor)</div>
+                <div class="armor-grid">
+                    <div class="armor-item"><span class="armor-icon">🎗️</span><span class="armor-text">真理带子</span><span class="armor-sub">束腰</span></div>
+                    <div class="armor-item"><span class="armor-icon">🛡️</span><span class="armor-text">公义护心</span><span class="armor-sub">遮胸</span></div>
+                    <div class="armor-item"><span class="armor-icon">👟</span><span class="armor-text">平安福音</span><span class="armor-sub">鞋子</span></div>
+                    <div class="armor-item"><span class="armor-icon">🚪</span><span class="armor-text">信德藤牌</span><span class="armor-sub">灭火</span></div>
+                    <div class="armor-item"><span class="armor-icon">⛑️</span><span class="armor-text">救恩头盔</span><span class="armor-sub">保护</span></div>
+                    <div class="armor-item"><span class="armor-icon">⚔️</span><span class="armor-text">圣灵宝剑</span><span class="armor-sub">神的道</span></div>
+                </div>
+            `,
+            advice: "<b>💡 逆境指引：</b> 当你觉得自己微不足道或环境艰难时，阅读以弗所书第一章。你的身份不是‘受害者’或‘囚犯’，你是‘在基督里’、被拣选、被赦免、受了印记的皇室成员。"
+        },
+        {
+            title: "腓立比书：喜乐的秘诀",
+            subtitle: "PHILIPPIANS: JOY IN ALL CIRCUMSTANCES",
+            color: "#ec4899", // 粉
+            summary: "这是一封写给‘支持者’的感谢信。这卷书中‘喜乐’一词出现了16次。保罗展示了一种超越环境的‘反脆弱’能力：虽然被囚，但福音因此被传开，所以值得喜乐。只要基督被高举，个人的得失就不重要。",
+            beam: "beam-phi",
+            widget: `
+                <div style="background:#fff1f2; padding:15px; border-radius:10px; border-left:4px solid #ec4899; margin-bottom:20px;">
+                    <div style="font-weight:bold; color:#be185d; margin-bottom:5px;">🧠 以基督的心为心 (Mindset)</div>
+                    <div style="font-size:13px; color:#831843;">
+                        他不以自己与神同等为强夺的 -> <b>虚己</b> -> 取了奴仆的形象 -> <b>卑微</b> -> 存心顺服 -> <b>死在十架</b> -> <i>(神将他升为至高)</i>
+                    </div>
+                </div>
+            `,
+            advice: "<b>💡 生活指引：</b> 喜乐不是一种‘感觉’，而是一种‘决定’。当我们面对焦虑（4:6）或匮乏（4:12）时，秘诀在于‘靠着那加给我力量的’。把眼光从‘环境’转向‘基督’，喜乐就会回来。"
+        },
+        {
+            title: "歌罗西书：基督的至高",
+            subtitle: "COLOSSIANS: THE SUPREMACY OF CHRIST",
+            color: "#f59e0b", // 金
+            summary: "面对试图把哲学、天使崇拜、律法主义混入信仰的异端，保罗没有逐一辩驳细节，而是直接亮出底牌：<b>基督是一切，又在一切之内。</b>如果基督是圆心，其他一切都不需要了。",
+            beam: "beam-col",
+            widget: `
+                <div class="christ-card">
+                    <div style="position:relative; z-index:2;">
+                        <div style="font-size:16px; font-weight:bold; margin-bottom:10px; color:#fcd34d;">👑 基督论的高峰</div>
+                        <ul class="christ-list" style="margin:0; padding-left:20px; font-size:14px; color:#e5e7eb;">
+                            <li>他是那不能看见之神的像</li>
+                            <li>是首生的，在一切被造的以先</li>
+                            <li>万有都是靠他造的，也是为他造的</li>
+                            <li>他在万有之先，万有也靠他而立</li>
+                            <li>神本性一切的丰盛都有形有体居住在他里面</li>
+                        </ul>
+                    </div>
+                </div>
+            `,
+            advice: "<b>💡 信仰指引：</b> 在这个充满‘灵性课程’、‘自我提升’和‘复杂理论’的时代，我们不需要寻找新的奥秘。所有的智慧知识都在基督里藏着。不要让任何人用花言巧语把你的目光从基督身上移开。"
+        }
+    ];
+
+    function render(index) {
+        const item = data[index];
+        const panel = document.getElementById('content-panel');
+        
+        panel.innerHTML = `
+            <div style="animation: fadeIn 0.5s;">
+                <h1 style="color:${item.color}">${item.title}</h1>
+                <div class="subtitle">${item.subtitle}</div>
+                
+                <div class="intro-quote" style="border-color:${item.color}">
+                    ${item.summary}
+                </div>
+
+                ${item.widget}
+
+                <div class="life-app" style="background:${item.color}10; border-color:${item.color}40;">
+                    <div style="font-size:15px; color:#374151; line-height:1.6;">
+                        ${item.advice}
+                    </div>
+                </div>
+            </div>
+        `;
+
+        // 导航更新
+        document.querySelectorAll('.nav-btn').forEach((btn, idx) => {
+            if(idx === index) {
+                btn.classList.add('active');
+                btn.style.backgroundColor = item.color;
+                btn.style.boxShadow = `0 0 15px ${item.color}80`;
+            } else {
+                btn.classList.remove('active');
+                btn.style.backgroundColor = 'transparent';
+                btn.style.boxShadow = 'none';
+            }
+        });
+
+        // 射线动画
+        document.querySelectorAll('.beam-line').forEach(line => line.classList.remove('active'));
+        if(item.beam) {
+            // 重新触发动画
+            const el = document.getElementById(item.beam);
+            void el.offsetWidth;
+            el.classList.add('active');
+            // 更新渐变色以匹配当前书卷颜色
+            document.querySelector('#grad1 stop').style.stopColor = item.color;
+        }
+    }
+
+    function setBook(index) {
+        render(index);
+    }
+
+    render(0);
+
+</script>
+</body>
+</html>

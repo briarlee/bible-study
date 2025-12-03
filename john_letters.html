@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>约翰书信：真理与爱的分辨图</title>
+    <style>
+        :root {
+            --primary: #b45309; /* 金色 */
+            --love: #be123c;    /* 红色 */
+            --truth: #1e3a8a;   /* 蓝色 */
+            --bg: #fffbeb;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .main-container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            height: 90vh;
+            background: var(--card-bg);
+            box-shadow: 0 20px 40px rgba(180, 83, 9, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #fcd34d;
+        }
+
+        /* 左侧：视觉互动区 */
+        .visual-section {
+            flex: 4;
+            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-right: 1px solid #fed7aa;
+        }
+
+        .nav-tabs {
+            position: absolute;
+            top: 20px;
+            display: flex;
+            background: white;
+            padding: 5px;
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            z-index: 10;
+        }
+
+        .nav-item {
+            padding: 8px 20px;
+            cursor: pointer;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #78350f;
+            transition: all 0.3s;
+        }
+
+        .nav-item.active {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 2px 5px rgba(180, 83, 9, 0.3);
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            max-height: 500px;
+        }
+
+        /* 右侧：内容区 */
+        .content-section {
+            flex: 6;
+            padding: 40px;
+            overflow-y: auto;
+            background-color: #fff;
+            position: relative; /* 确保层级正确 */
+            z-index: 5;
+        }
+
+        h1 { margin: 0 0 5px 0; font-size: 28px; color: var(--primary); }
+        .subtitle { font-size: 14px; color: #92400e; margin-bottom: 20px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+
+        .summary-card {
+            background: #fff8f1;
+            border-left: 5px solid var(--primary);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 25px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #431407;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .kpi-card {
+            background: white;
+            border: 1px solid #fed7aa;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .kpi-card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        .kpi-icon { font-size: 24px; margin-bottom: 8px; display: block; }
+        .kpi-title { font-size: 12px; color: #9ca3af; text-transform: uppercase; font-weight: bold; }
+        .kpi-value { font-size: 14px; font-weight: bold; color: #333; margin-top: 5px; }
+
+        /* 建议卡片样式优化 */
+        .action-card {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        ul { margin: 0; padding-left: 20px; }
+        li { margin-bottom: 8px; font-size: 15px; color: #4b5563; }
+
+        /* 动画类 */
+        .spiral-ring { fill: none; stroke-width: 3; stroke-linecap: round; opacity: 0; transition: all 1s ease; }
+        .spiral-ring.active { opacity: 1; stroke-dasharray: 1000; stroke-dashoffset: 0; animation: dash 2s ease-out forwards; }
+        .door-rect { transition: all 0.5s cubic-bezier(0.4, 0.0, 0.2, 1); }
+        
+        @keyframes dash { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+
+        @media (max-width: 800px) {
+            .main-container { flex-direction: column; height: auto; }
+            .visual-section { height: 350px; flex: none; }
+            .content-section { flex: none; padding: 20px; }
+            .kpi-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="visual-section">
+        <div class="nav-tabs">
+            <div class="nav-item active" onclick="setBook(0)">约翰一书</div>
+            <div class="nav-item" onclick="setBook(1)">约翰二书</div>
+            <div class="nav-item" onclick="setBook(2)">约翰三书</div>
+        </div>
+
+        <svg viewBox="0 0 400 400">
+            <defs>
+                <filter id="glow">
+                    <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+                    <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <marker id="arrow-gray" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" fill="#666"><path d="M0,0 L0,6 L9,3 z" /></marker>
+                <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" fill="#15803d"><path d="M0,0 L0,6 L9,3 z" /></marker>
+            </defs>
+
+            <g id="scene-1" style="display:block;">
+                <circle cx="200" cy="200" r="20" fill="#b45309" filter="url(#glow)">
+                    <animate attributeName="r" values="20;25;20" dur="3s" repeatCount="indefinite" />
+                </circle>
+                <text x="200" y="205" text-anchor="middle" fill="white" font-size="10" font-weight="bold">GOD</text>
+
+                <circle cx="200" cy="200" r="60" stroke="#1e3a8a" class="spiral-ring" stroke-dasharray="400" stroke-dashoffset="400" />
+                <text x="200" y="130" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold" opacity="0" class="label-text">真理测试</text>
+
+                <circle cx="200" cy="200" r="100" stroke="#b45309" class="spiral-ring" stroke-dasharray="600" stroke-dashoffset="600" style="transition-delay: 0.5s;" />
+                <text x="200" y="85" text-anchor="middle" fill="#b45309" font-size="12" font-weight="bold" opacity="0" class="label-text">道德测试</text>
+
+                <circle cx="200" cy="200" r="140" stroke="#be123c" class="spiral-ring" stroke-dasharray="900" stroke-dashoffset="900" style="transition-delay: 1s;" />
+                <text x="200" y="45" text-anchor="middle" fill="#be123c" font-size="12" font-weight="bold" opacity="0" class="label-text">爱心测试</text>
+            </g>
+
+            <g id="scene-2" style="display:none;">
+                <path d="M150,150 L200,100 L250,150 L250,300 L150,300 Z" fill="none" stroke="#333" stroke-width="4" />
+                <rect id="door-2" class="door-rect" x="180" y="200" width="40" height="100" fill="#be123c" transform-origin="180 250" />
+                <path d="M50,250 L130,250" stroke="#666" stroke-width="4" marker-end="url(#arrow-gray)" stroke-dasharray="5,5" />
+                <text x="90" y="240" text-anchor="middle" fill="#666" font-size="12">异端/谬误</text>
+                <text x="200" y="350" text-anchor="middle" fill="#be123c" font-size="16" font-weight="bold">为了真理，拒绝接待</text>
+            </g>
+
+            <g id="scene-3" style="display:none;">
+                <path d="M150,150 L200,100 L250,150 L250,300 L150,300 Z" fill="none" stroke="#333" stroke-width="4" />
+                <rect id="door-3" class="door-rect" x="180" y="200" width="40" height="100" fill="#15803d" transform="skewY(-20) scale(0.8, 1)" transform-origin="180 250" />
+                <path d="M180,200 L220,200 L220,300 L180,300" fill="#fde047" opacity="0.3" />
+                <path d="M50,250 L160,250" stroke="#15803d" stroke-width="4" marker-end="url(#arrow-green)" />
+                <text x="90" y="240" text-anchor="middle" fill="#15803d" font-size="12">真理的同工</text>
+                <text x="200" y="350" text-anchor="middle" fill="#15803d" font-size="16" font-weight="bold">为了真理，一同做工</text>
+            </g>
+        </svg>
+    </div>
+
+    <div class="content-section" id="content-panel">
+        </div>
+</div>
+
+<script>
+    const data = [
+        {
+            title: "约翰一书：相交与确据",
+            subtitle: "1 JOHN: FELLOWSHIP & ASSURANCE",
+            summary: "这是写给亚细亚（以弗所周边）众教会的一封家书。当时教会被“诺斯底主义”异端搅扰，信徒开始怀疑自己是否真的得救。约翰反复用三个测试来帮助信徒核对自己的生命。",
+            kpis: [
+                { icon: "🧠", title: "信理测试", value: "承认耶稣是基督" },
+                { icon: "❤️", title: "社交测试", value: "爱弟兄" },
+                { icon: "⚖️", title: "道德测试", value: "遵守诫命/不犯罪" }
+            ],
+            details: [
+                "<b>神是光 (1:5)：</b> 所以我们要行在光中，认自己的罪。",
+                "<b>神是爱 (4:8)：</b> 爱不是一种感觉，而是一种行动（为弟兄舍命）。",
+                "<b>神是生命 (5:11)：</b> 人有了神的儿子就有生命。"
+            ],
+            advice: "🌀 <b>读经建议：</b> 这一卷书不要试图画直线逻辑图。它像交响乐，‘光、爱、真理’这几个主题会反复出现、交织增强。每读一章，就问自己：我的信仰是否正确？我是否爱教会的人？我的生活是否圣洁？"
+        },
+        {
+            title: "约翰二书：真理的界限",
+            subtitle: "2 JOHN: BOUNDARIES OF TRUTH",
+            summary: "这是写给“蒙拣选的太太”（比喻某个具体的教会）的急信。如果有周游的传道人来，但他们传讲错误的基督论（不承认耶稣是肉身来的），该怎么办？约翰给出的指令非常严厉：<b>闭门</b>。",
+            kpis: [
+                { icon: "🛡️", title: "核心行动", value: "拒绝接待" },
+                { icon: "🎯", title: "判断标准", value: "越过基督的教训" },
+                { icon: "🏠", title: "应用场景", value: "教会安全" }
+            ],
+            details: [
+                "<b>彼此相爱 (v5)：</b> 这是命令，但爱必须建立在真理的基础上。",
+                "<b>不要问安 (v10)：</b> 在那个时代，接待人到家里并问安，意味着‘我认可并在经济上支持你的工作’。所以对异端必须‘断供’。"
+            ],
+            advice: "🚫 <b>读经建议：</b> 把这一卷和约翰三书放在一起读。这卷书教我们在‘爱心’泛滥的时代要有<b>原则</b>。爱不代表没有底线的包容，牺牲真理的合一不是真合一。"
+        },
+        {
+            title: "约翰三书：真理的接待",
+            subtitle: "3 JOHN: HOSPITALITY IN TRUTH",
+            summary: "这是写给好朋友该犹（Gaius）的私人信件。教会里出了一个像独裁者一样的领袖丢特腓，他拒绝接待过路的宣教士。约翰鼓励该犹不要怕，要坚持接待这些为主名出外的人。",
+            kpis: [
+                { icon: "🤝", title: "核心行动", value: "一同做工" },
+                { icon: "👤", title: "正面榜样", value: "该犹" },
+                { icon: "👿", title: "反面教材", value: "丢特腓" }
+            ],
+            details: [
+                "<b>灵魂兴盛 (v2)：</b> 著名的祝福语‘凡事兴盛...正如你的灵魂兴盛一样’。身心健康与灵性健康是关联的。",
+                "<b>一同做工 (v8)：</b> 当我们在此地接待、资助远方的宣教士时，我们在灵性上就是他们的合伙人。"
+            ],
+            advice: "🚪 <b>读经建议：</b> 这是一个关于‘支持系统’的教导。我们应像该犹一样，成为神国工人的后盾和加油站。"
+        }
+    ];
+
+    function render(index) {
+        const item = data[index];
+        const panel = document.getElementById('content-panel');
+        
+        let kpiHtml = item.kpis.map(k => `
+            <div class="kpi-card">
+                <span class="kpi-icon">${k.icon}</span>
+                <div class="kpi-title">${k.title}</div>
+                <div class="kpi-value">${k.value}</div>
+            </div>
+        `).join('');
+
+        let detailsHtml = item.details.map(d => `<li>${d}</li>`).join('');
+
+        // 修改：完全移除了“运营总监视角”标题，只保留内容
+        panel.innerHTML = `
+            <div>
+                <h1>${item.title}</h1>
+                <div class="subtitle">${item.subtitle}</div>
+                
+                <div class="summary-card">
+                    ${item.summary}
+                </div>
+
+                <div class="kpi-grid">
+                    ${kpiHtml}
+                </div>
+
+                <div style="margin-bottom:20px;">
+                    <h3 style="color:#b45309; font-size:16px; margin-bottom:10px;">🔑 关键教导</h3>
+                    <ul>${detailsHtml}</ul>
+                </div>
+
+                <div class="action-card">
+                    <div style="font-size:14px; color:#334155; line-height:1.5;">
+                        ${item.advice}
+                    </div>
+                </div>
+            </div>
+        `;
+
+        document.querySelectorAll('.nav-item').forEach((nav, idx) => {
+            if(idx === index) nav.classList.add('active');
+            else nav.classList.remove('active');
+        });
+
+        document.getElementById('scene-1').style.display = 'none';
+        document.getElementById('scene-2').style.display = 'none';
+        document.getElementById('scene-3').style.display = 'none';
+
+        if(index === 0) {
+            document.getElementById('scene-1').style.display = 'block';
+            setTimeout(() => {
+                document.querySelectorAll('.spiral-ring').forEach(el => {
+                    el.classList.remove('active'); 
+                    void el.offsetWidth; 
+                    el.classList.add('active');
+                });
+                document.querySelectorAll('.label-text').forEach((t, i) => {
+                    t.style.transition = `opacity 1s ease ${i*0.5}s`;
+                    t.style.opacity = 1;
+                });
+            }, 50);
+        } else if(index === 1) {
+            document.getElementById('scene-2').style.display = 'block';
+            const door = document.getElementById('door-2');
+            door.setAttribute('width', '5'); 
+            setTimeout(() => door.setAttribute('width', '40'), 100); 
+        } else if(index === 2) {
+            document.getElementById('scene-3').style.display = 'block';
+            const door = document.getElementById('door-3');
+            door.setAttribute('transform', 'skewY(0) scale(1, 1)'); 
+            setTimeout(() => door.setAttribute('transform', 'skewY(-20) scale(0.1, 1)'), 100); 
+        }
+    }
+
+    function setBook(index) {
+        render(index);
+    }
+
+    render(0);
+
+</script>
+</body>
+</html>

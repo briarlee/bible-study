@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教牧书信：生命成熟与人际智慧</title>
+    <style>
+        :root {
+            --primary: #0f766e; /* 蓝绿色 */
+            --accent: #f59e0b;  /* 温暖黄 */
+            --bg: #f0fdfa;      /* 极浅背景 */
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .main-container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            height: 90vh;
+            background: var(--card-bg);
+            box-shadow: 0 20px 40px rgba(15, 118, 110, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #99f6e4;
+        }
+
+        /* 左侧：地图区域 (45%) */
+        .map-section {
+            flex: 4.5;
+            background-color: #e0f2fe;
+            position: relative;
+            border-right: 1px solid #bae6fd;
+            overflow: hidden;
+        }
+
+        svg { width: 100%; height: 100%; }
+
+        /* 导航条 */
+        .nav-bar {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 8px;
+            border-radius: 30px;
+            display: flex;
+            gap: 5px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+            transition: all 0.3s;
+        }
+
+        .nav-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* 右侧：内容面板 (55%) */
+        .content-section {
+            flex: 5.5;
+            padding: 40px;
+            overflow-y: auto;
+            background-color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1 { margin: 0 0 5px 0; font-size: 26px; color: var(--primary); display: flex; align-items: center; gap:10px; }
+        .subtitle { font-size: 14px; color: #64748b; margin-bottom: 20px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+
+        .summary-box {
+            background: #f0fdfa;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 25px;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        /* 清单样式 */
+        .checklist-container {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        
+        .checklist-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #d97706;
+            margin-bottom: 15px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            background: #f8fafc;
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+        .checklist-item:hover { transform: translateX(5px); background: #f1f5f9; }
+        
+        .check-box {
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+        .check-text {
+            color: #334155;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .check-text span {
+            display: block;
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: normal;
+            margin-top: 2px;
+        }
+
+        /* 建议卡片 */
+        .advice-card {
+            background: #fffbeb; 
+            border: 1px solid #fcd34d;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: auto;
+        }
+        
+        /* SVG 样式 */
+        .land { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1; }
+        .city-dot { fill: #475569; transition: all 0.3s; }
+        .city-dot.active { fill: var(--primary); r: 8; stroke: white; stroke-width: 2px; }
+        .city-label { font-size: 11px; fill: #64748b; font-weight: bold; }
+        .connection-line {
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 2;
+            stroke-dasharray: 8;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .connection-line.active { opacity: 1; animation: dash 1s linear infinite; }
+
+        @keyframes dash { to { stroke-dashoffset: -16; } }
+
+        @media (max-width: 800px) {
+            .main-container { flex-direction: column; height: auto; }
+            .map-section { height: 300px; flex: none; }
+            .content-section { flex: none; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="map-section">
+        <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet">
+            <path class="land" d="M50,50 L100,50 L120,150 L80,200 L50,150 Z" />
+            <path class="land" d="M180,50 L250,50 L270,180 L220,220 L180,180 Z" />
+            <path class="land" d="M300,80 L500,80 L520,200 L450,250 L300,220 Z" />
+            <path class="land" d="M220,280 L320,280 L310,310 L230,310 Z" />
+
+            <circle id="rome" cx="80" cy="150" r="5" class="city-dot" /> 
+            <text x="90" y="155" class="city-label">罗马</text>
+
+            <circle id="macedonia" cx="220" cy="100" r="5" class="city-dot" />
+            <text x="230" y="105" class="city-label">马其顿</text>
+            
+            <circle id="ephesus" cx="320" cy="200" r="5" class="city-dot" /> 
+            <text x="330" y="200" class="city-label">以弗所</text>
+
+            <circle id="colossae" cx="380" cy="210" r="5" class="city-dot" /> 
+            <text x="390" y="215" class="city-label">歌罗西</text>
+
+            <circle id="crete" cx="270" cy="290" r="5" class="city-dot" /> 
+            <text x="280" y="290" class="city-label">克里特</text>
+
+            <path id="line-1" d="M220,100 Q280,120 320,200" class="connection-line" />
+            <path id="line-2" d="M80,150 Q200,300 320,200" class="connection-line" />
+            <path id="line-3" d="M220,100 Q200,200 270,290" class="connection-line" />
+            <path id="line-4" d="M80,150 Q250,50 380,210" class="connection-line" />
+        </svg>
+
+        <div class="nav-bar">
+            <button class="nav-btn active" onclick="setBook(0)">提摩太前书</button>
+            <button class="nav-btn" onclick="setBook(1)">提摩太后书</button>
+            <button class="nav-btn" onclick="setBook(2)">提多书</button>
+            <button class="nav-btn" onclick="setBook(3)">腓利门书</button>
+        </div>
+    </div>
+
+    <div class="content-section" id="content-panel">
+        </div>
+</div>
+
+<script>
+    const data = [
+        {
+            title: "提摩太前书：敬虔的操练",
+            subtitle: "1 TIMOTHY: GODLINESS IN PRACTICE",
+            summary: "这不仅仅是给牧师的信，更是给每一个渴望灵命成熟之人的指南。保罗提醒我们，真实的信仰一定体现在我们如何管理金钱、如何勒住舌头、以及如何照顾家庭上。‘敬虔’不是外表的宗教仪式，而是生命实质的改变。",
+            location: { start: "macedonia", end: "ephesus", line: "line-1" },
+            checklistTitle: "🌱 属灵成熟度自查",
+            checklist: [
+                { text: "言语无过", sub: "不传虚妄的话，言语要带着恩典" },
+                { text: "知足常乐", sub: "敬虔加上知足的心便是大利" },
+                { text: "管理家庭", sub: "在小事和亲人面前有好见证" },
+                { text: "远避贪财", sub: "贪财是万恶之根" },
+                { text: "善待众人", sub: "乐意接待，不分阶级" }
+            ],
+            advice: "<b>💡 生活指引：</b>我们常以为‘爱主’就是多去教会，但保罗说，如果你不看顾自己家里的人，背了真道，比不信的人还不好。把信仰带回家，从对家人说话的态度、从管理收支的诚实开始操练。"
+        },
+        {
+            title: "提摩太后书：生命的传承",
+            subtitle: "2 TIMOTHY: PASSING THE TORCH",
+            summary: "保罗在人生终点，最关心的不是成就，而是‘关系’与‘传承’。这卷书教导我们如何在动荡和苦难中持守信仰，并将这份宝贵的礼物传递给我们的孩子、朋友或门徒。",
+            location: { start: "rome", end: "ephesus", line: "line-2" },
+            checklistTitle: "🔥 忠心仆人的特质",
+            checklist: [
+                { text: "无伪的信心", sub: "真实、不虚假的信仰根基" },
+                { text: "刚强的心", sub: "不胆怯，面对困难不退缩" },
+                { text: "专一专注", sub: "像精兵不被世务缠身" },
+                { text: "按正意分解", sub: "认真对待真理，不随波逐流" },
+                { text: "贵重的器皿", sub: "自洁，脱离卑贱的事" }
+            ],
+            advice: "<b>💡 生活指引：</b>每个人都在书写自己的‘遗嘱’（属灵遗产）。问问自己：我正在把时间投资在谁的身上？当我在患难中依然喜乐时，我的孩子或朋友是否能从我身上看到福音确实是值得为之受苦的？"
+        },
+        {
+            title: "提多书：入世的见证",
+            subtitle: "TITUS: LIVING OUT GOODNESS",
+            summary: "提多身处的克里特岛充满了谎言和懒惰。这教导我们：环境越是败坏，基督徒越要显出美好的品格（Good Works）。我们的好行为不是为了得救，而是为了让神的道‘凡事尊荣’。",
+            location: { start: "macedonia", end: "crete", line: "line-3" },
+            checklistTitle: "🌍 日常生活的准则",
+            checklist: [
+                { text: "节制自守", sub: "控制情绪与欲望，不放纵" },
+                { text: "诚实无伪", sub: "在言语和商业行为上正直" },
+                { text: "顺服掌权", sub: "作好公民，不以此为耻" },
+                { text: "留心行善", sub: "预备行各样的善事" },
+                { text: "教导后辈", sub: "老年人要教导年轻人爱丈夫爱儿女" }
+            ],
+            advice: "<b>💡 生活指引：</b>在充满潜规则或戾气的职场和社会中，一个不说谎、不推卸责任、情绪稳定的人就是最大的神迹。你的品格是你能给这个世界最好的讲道。"
+        },
+        {
+            title: "腓利门书：关系的修复",
+            subtitle: "PHILEMON: RESTORING RELATIONSHIPS",
+            summary: "这是一个关于‘得罪’与‘饶恕’的故事。保罗请求腓利门原谅那个偷钱逃跑的奴隶，并接纳他为兄弟。这卷书挑战我们跨越身份的隔阂，用爱心去修补那些看似无法挽回的破裂关系。",
+            location: { start: "rome", end: "colossae", line: "line-4" },
+            checklistTitle: "❤️ 真诚和解的步骤",
+            checklist: [
+                { text: "主动沟通", sub: "不是冷战，而是用爱心说话" },
+                { text: "不再计较", sub: "如果你欠我什么，都算了吧" },
+                { text: "接纳为亲人", sub: "不再是外人/仇敌，是弟兄" },
+                { text: "使心畅快", sub: "饶恕能给双方带来真正的自由" }
+            ],
+            advice: "<b>💡 生活指引：</b>‘对不起’很容易说，但‘我接纳你，像什么都没发生过一样’很难。真正的饶恕是不仅消除债务，还恢复关系。你生命中有没有需要你去主动‘刷新’的关系？"
+        }
+    ];
+
+    function render(index) {
+        const item = data[index];
+        const panel = document.getElementById('content-panel');
+        
+        const checklistHtml = item.checklist.map(c => `
+            <div class="checklist-item">
+                <div class="check-box">✔</div>
+                <div class="check-text">
+                    ${c.text}
+                    <span>${c.sub}</span>
+                </div>
+            </div>
+        `).join('');
+
+        panel.innerHTML = `
+            <div style="animation: fadeIn 0.5s;">
+                <h1>${item.title}</h1>
+                <div class="subtitle">${item.subtitle}</div>
+                
+                <div class="summary-box">
+                    ${item.summary}
+                </div>
+
+                <div class="checklist-container">
+                    <div class="checklist-title">${item.checklistTitle}</div>
+                    ${checklistHtml}
+                </div>
+
+                <div class="advice-card">
+                    <div style="font-size:15px; color:#4b5563; line-height:1.6;">
+                        ${item.advice}
+                    </div>
+                </div>
+            </div>
+        `;
+
+        document.querySelectorAll('.nav-btn').forEach((btn, idx) => {
+            if(idx === index) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+
+        document.querySelectorAll('.city-dot').forEach(dot => dot.classList.remove('active'));
+        document.querySelectorAll('.connection-line').forEach(line => line.classList.remove('active'));
+
+        if(item.location) {
+            document.getElementById(item.location.start).classList.add('active');
+            document.getElementById(item.location.end).classList.add('active');
+            document.getElementById(item.location.line).classList.add('active');
+        }
+    }
+
+    function setBook(index) {
+        render(index);
+    }
+
+    render(0);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>普通书信：客旅的智慧与试炼</title>
+    <style>
+        :root {
+            --life: #65a30d;    /* 橄榄绿：象征活泼的生命 (Lime 600) */
+            --storm: #334155;   /* 风暴灰：象征苦难与试炼 (Slate 700) */
+            --gold: #d97706;    /* 炼金黄：象征信心的价值 (Amber 600) */
+            --anchor: #0369a1;  /* 深海蓝：象征盼望与锚 (Sky 700) */
+            --bg: #f7fee7;      /* 极浅的绿色背景 */
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .main-container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            height: 90vh;
+            background: var(--card-bg);
+            box-shadow: 0 20px 40px rgba(101, 163, 13, 0.15);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #d9f99d;
+        }
+
+        /* 左侧：视觉隐喻区 (45%) */
+        .visual-section {
+            flex: 4.5;
+            background-color: #ecfccb; /* 浅嫩绿 */
+            position: relative;
+            border-right: 1px solid #bef264;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        svg { width: 100%; height: 100%; }
+
+        /* 导航条 */
+        .nav-bar {
+            position: absolute;
+            top: 20px;
+            display: flex;
+            background: white;
+            padding: 6px;
+            border-radius: 30px;
+            gap: 5px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            z-index: 10;
+        }
+
+        .nav-btn {
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            color: #576b26;
+            transition: all 0.3s;
+        }
+
+        .nav-btn.active {
+            background-color: var(--life);
+            color: white;
+            box-shadow: 0 2px 5px rgba(101, 163, 13, 0.3);
+        }
+
+        /* 右侧：内容面板 (55%) */
+        .content-section {
+            flex: 5.5;
+            padding: 40px;
+            overflow-y: auto;
+            background-color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1 { margin: 0 0 5px 0; font-size: 28px; color: var(--storm); display: flex; align-items: center; gap:10px; }
+        .subtitle { font-size: 14px; color: #65a30d; margin-bottom: 20px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+        .intro-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--storm);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 25px;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        /* 核心交互组件：真假对比 */
+        .contrast-box {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contrast-header {
+            text-align: center;
+            font-weight: bold;
+            color: #64748b;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+        }
+
+        .contrast-grid {
+            display: grid;
+            grid-template-columns: 1fr 1px 1fr;
+            gap: 10px;
+            align-items: stretch;
+        }
+        
+        .divider { background: #e2e8f0; }
+
+        .side {
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .side.bad { background: #f1f5f9; color: #94a3b8; }
+        .side.good { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+
+        .side-icon { font-size: 24px; margin-bottom: 8px; display: block; }
+        .side-title { font-weight: bold; font-size: 14px; margin-bottom: 5px; }
+        .side-desc { font-size: 12px; line-height: 1.4; }
+
+        /* 建议卡片 */
+        .wisdom-card {
+            margin-top: auto;
+            background: #fffbeb; 
+            border: 1px solid #fcd34d;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        /* SVG Styles */
+        .map-land { fill: #e2e8f0; stroke: #cbd5e1; }
+        .map-dot { fill: #94a3b8; }
+        
+        /* James Tree */
+        .tree-trunk { stroke: #5c3a21; stroke-width: 8; stroke-linecap: round; }
+        .leaf { fill: #65a30d; transform-origin: center; animation: grow 1s ease-out; }
+        .fruit { fill: #ef4444; animation: pop 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .dead-branch { stroke: #94a3b8; stroke-width: 4; }
+
+        /* Anchor */
+        .anchor-shape { fill: var(--anchor); transform-origin: 50% 50%; }
+        .wave { fill: none; stroke: #bae6fd; stroke-width: 3; stroke-linecap: round; animation: wave 3s infinite linear; }
+
+        /* Fire */
+        .gold-lump { fill: var(--gold); }
+        .flame { fill: #f59e0b; opacity: 0.7; mix-blend-mode: screen; animation: burn 0.5s infinite alternate; }
+
+        @keyframes grow { from { transform: scale(0); } to { transform: scale(1); } }
+        @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+        @keyframes wave { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 20; } }
+        @keyframes burn { from { transform: scale(1); } to { transform: scale(1.1) translateY(-5px); } }
+
+        @media (max-width: 800px) {
+            .main-container { flex-direction: column; height: auto; }
+            .visual-section { height: 300px; flex: none; }
+            .content-section { flex: none; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="visual-section">
+        <div class="nav-bar">
+            <button class="nav-btn active" onclick="setBook(0)">雅各书</button>
+            <button class="nav-btn" onclick="setBook(1)">希伯来书</button>
+            <button class="nav-btn" onclick="setBook(2)">彼得前书</button>
+            <button class="nav-btn" onclick="setBook(3)">彼得后书/犹大</button>
+        </div>
+
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+            <g id="scene-james">
+                <path d="M100,250 L100,180 M100,200 L70,170 M100,190 L130,170" class="dead-branch" stroke="#cbd5e1" />
+                <text x="100" y="270" text-anchor="middle" font-size="12" fill="#94a3b8">只说不做</text>
+                
+                <path d="M300,250 L300,150" class="tree-trunk" />
+                <circle cx="300" cy="140" r="40" fill="#bef264" opacity="0.5" />
+                <path class="leaf" d="M300,150 Q280,120 300,100 Q320,120 300,150" transform="translate(-20, 10)" />
+                <path class="leaf" d="M300,150 Q280,120 300,100 Q320,120 300,150" transform="rotate(45, 300, 150) translate(20, -10)" />
+                <circle class="fruit" cx="290" cy="130" r="6" />
+                <circle class="fruit" cx="310" cy="140" r="6" />
+                <circle class="fruit" cx="300" cy="115" r="6" />
+                <text x="300" y="270" text-anchor="middle" font-size="12" fill="#4d7c0f" font-weight="bold">信心+行为</text>
+
+                <rect x="180" y="50" width="40" height="60" rx="5" fill="none" stroke="#e2e8f0" stroke-width="2" />
+            </g>
+
+            <g id="scene-hebrews" style="display:none;">
+                <path class="wave" d="M0,200 Q20,190 40,200 T80,200 T120,200 T160,200 T200,200 T240,200 T280,200 T320,200 T360,200 T400,200" stroke-dasharray="20" />
+                <path class="wave" d="M0,220 Q20,210 40,220 T80,220 T120,220 T160,220 T200,220 T240,220 T280,220 T320,220 T360,220 T400,220" stroke-dasharray="20" opacity="0.6" />
+
+                <path d="M80,190 L120,190 L110,210 L90,210 Z" fill="#94a3b8" opacity="0.5">
+                    <animateTransform attributeName="transform" type="translate" values="0,0; 10,5; 0,0" dur="4s" repeatCount="indefinite" />
+                </path>
+                <text x="100" y="240" text-anchor="middle" font-size="12" fill="#94a3b8">随流失去</text>
+
+                <path d="M300,50 L300,180" stroke="#0369a1" stroke-width="3" stroke-dasharray="5,3" />
+                <path class="anchor-shape" d="M280,180 Q300,220 320,180 M300,150 L300,210" stroke="#0369a1" stroke-width="4" stroke-linecap="round" fill="none" />
+                <circle cx="300" cy="150" r="4" fill="#0369a1" />
+                <text x="300" y="240" text-anchor="middle" font-size="12" fill="#0369a1" font-weight="bold">灵魂的锚</text>
+            </g>
+
+            <g id="scene-peter" style="display:none;">
+                <path d="M120,220 L280,220" stroke="#333" stroke-width="4" stroke-linecap="round" />
+                
+                <path class="flame" d="M150,220 Q160,150 170,220" />
+                <path class="flame" d="M170,220 Q180,140 190,220" style="animation-delay:0.1s" />
+                <path class="flame" d="M190,220 Q200,160 210,220" style="animation-delay:0.2s" />
+                <path class="flame" d="M210,220 Q220,130 230,220" style="animation-delay:0.3s" />
+                <path class="flame" d="M230,220 Q240,150 250,220" style="animation-delay:0.4s" />
+
+                <circle class="gold-lump" cx="200" cy="190" r="15" />
+                <text x="200" y="250" text-anchor="middle" font-size="14" fill="#d97706" font-weight="bold">信心 > 金子</text>
+            </g>
+        </svg>
+    </div>
+
+    <div class="content-section" id="content-panel">
+        </div>
+</div>
+
+<script>
+    const data = [
+        {
+            title: "雅各书：信心的X光机",
+            subtitle: "JAMES: FAITH IN ACTION",
+            summary: "雅各是耶稣的肉身弟弟，他说话直截了当，像一面镜子。他挑战那些只在头脑里信神、却没有行为的人。他告诉我们：真正的信心不是一种‘理论’，而是一种‘生命力’。",
+            contrastTitle: "⚖️ 信心大检验 (Faith Test)",
+            badSide: { icon: "🗣️", title: "死信心 (Dead)", desc: "只有嘴上说‘平平安安地去吧’，却不给穷人需用的。这是头脑的认知（鬼魔也信）。" },
+            goodSide: { icon: "🤲", title: "活信心 (Alive)", desc: "因着信心产生行为。信心是根，行为是果。勒住舌头、看顾孤儿寡妇。" },
+            advice: "<b>💡 生活指引：</b> 这是一个‘星期一的信仰’指南。不要只做一个‘听道’的人（Take notes），要做一个‘行道’的人（Take action）。当你哪怕为同事倒一杯水、忍住一句气话时，你的信心就活了。"
+        },
+        {
+            title: "希伯来书：灵魂的锚",
+            subtitle: "HEBREWS: JESUS IS BETTER",
+            summary: "这卷书是写给一群想放弃、想回到犹太教老路上的基督徒。作者像一位教练，不断呼喊：‘不要随流失去！’他通过严密的论证告诉我们：耶稣比天使、摩西、大祭司都更美，他是我们唯一的依靠。",
+            contrastTitle: "⚓️ 属灵状态对比",
+            badSide: { icon: "🌊", title: "随流失去 (Drifting)", desc: "因为忽略这么大的救恩，在生活的风浪和习惯中慢慢偏离了航道。" },
+            goodSide: { icon: "🏔️", title: "持定指望 (Anchored)", desc: "我们将信心如同锚抛在至圣所（神的面前）。虽然环境震动，但我们连结于那不能震动的国。" },
+            advice: "<b>💡 生活指引：</b> 当你觉得撑不下去、想走回头路（放弃原则/妥协）时，把眼光转向耶稣。他是‘创始成终’的那一位。不要看风浪，看那位掌管风浪的主。"
+        },
+        {
+            title: "彼得前书：火中的金子",
+            subtitle: "1 PETER: REFINING SUFFERING",
+            summary: "彼得写给那群‘分散’在外邦、正遭受排挤和受苦的客旅。他没有承诺信耶稣就凡事顺利，反而说：‘有火炼的试验临到你们，不要以为奇怪’。苦难不是为了毁灭，而是为了提炼。",
+            contrastTitle: "🔥 对苦难的视角",
+            badSide: { icon: "😫", title: "以为奇怪 (Surprised)", desc: "觉得‘神不爱我了’，‘为什么倒霉的总是我’，充满苦毒和抱怨。" },
+            goodSide: { icon: "🥇", title: "以此为乐 (Rejoice)", desc: "视苦难为‘炼金炉’。除去杂质（骄傲、虚假），让信心比被火试验的金子更显宝贵。" },
+            advice: "<b>💡 生活指引：</b> 如果你现在正经历委屈、误解或疾病，试着换个角度：这是一次‘免费的生命升级’。神正在提炼你，让你变得更纯粹、更温柔。"
+        },
+        {
+            title: "彼得后书/犹大书：真理的防线",
+            subtitle: "2 PETER & JUDE: GUARDING THE TRUTH",
+            summary: "如果说前书是讲外部逼迫，后书就是讲内部腐败。彼得在临死前警告教会：要防备假教师。他们用‘自由’做借口来放纵情欲。我们要在真道上造就自己，像防洪堤一样抵挡谬误。",
+            contrastTitle: "🛡️ 根基的对比",
+            badSide: { icon: "☁️", title: "无水的云 (Empty)", desc: "假教师的话听起来很玄妙（自由/释放），但生命枯干，随风飘荡，结不出果子。" },
+            goodSide: { icon: "🏗️", title: "圣洁的信心 (Holy)", desc: "在至圣的真道上造就自己，在圣灵里祷告，保守自己常在神的爱中。" },
+            advice: "<b>💡 生活指引：</b> 这是一个‘打假’的时代。不要被那些‘只要恩典、不要圣洁’的网红言论忽悠。真正的恩典会让你甚至厌恶罪恶，而不是在这个借口下放纵。"
+        }
+    ];
+
+    function render(index) {
+        const item = data[index];
+        const panel = document.getElementById('content-panel');
+        
+        panel.innerHTML = `
+            <div style="animation: fadeIn 0.5s;">
+                <h1>${item.title}</h1>
+                <div class="subtitle">${item.subtitle}</div>
+                
+                <div class="intro-box">
+                    ${item.summary}
+                </div>
+
+                <div class="contrast-box">
+                    <div class="contrast-header">${item.contrastTitle}</div>
+                    <div class="contrast-grid">
+                        <div class="side bad">
+                            <span class="side-icon">${item.badSide.icon}</span>
+                            <div class="side-title">${item.badSide.title}</div>
+                            <div class="side-desc">${item.badSide.desc}</div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="side good">
+                            <span class="side-icon">${item.goodSide.icon}</span>
+                            <div class="side-title">${item.goodSide.title}</div>
+                            <div class="side-desc">${item.goodSide.desc}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wisdom-card">
+                    <div style="font-size:15px; color:#4b5563; line-height:1.6;">
+                        ${item.advice}
+                    </div>
+                </div>
+            </div>
+        `;
+
+        // 导航更新
+        document.querySelectorAll('.nav-btn').forEach((btn, idx) => {
+            if(idx === index) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+
+        // SVG 场景切换
+        document.getElementById('scene-james').style.display = 'none';
+        document.getElementById('scene-hebrews').style.display = 'none';
+        document.getElementById('scene-peter').style.display = 'none';
+
+        if(index === 0) {
+            document.getElementById('scene-james').style.display = 'block';
+            // 触发树叶动画
+            const leaves = document.querySelectorAll('.leaf');
+            leaves.forEach(l => { l.style.animation = 'none'; l.offsetHeight; l.style.animation = null; });
+        } else if(index === 1) {
+            document.getElementById('scene-hebrews').style.display = 'block';
+        } else if(index >= 2) {
+            document.getElementById('scene-peter').style.display = 'block';
+        }
+    }
+
+    function setBook(index) {
+        render(index);
+    }
+
+    render(0);
+
+</script>
+</body>
+</html>
